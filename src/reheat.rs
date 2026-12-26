@@ -1,7 +1,7 @@
 //! Reheating strategies for simulated annealing.
 
-use crate::schedule::TemperatureSchedule;
 use crate::accept::AcceptanceCriterion;
+use crate::schedule::TemperatureSchedule;
 use crate::Annealer;
 use crate::SimpleRng;
 
@@ -15,7 +15,10 @@ impl ReheatingAnnealer {
     pub fn new(cycles: usize, reheat_factor: f64) -> Self {
         assert!(cycles > 0, "must have at least one cycle");
         assert!(reheat_factor > 0.0, "reheat factor must be positive");
-        Self { cycles, reheat_factor }
+        Self {
+            cycles,
+            reheat_factor,
+        }
     }
 
     /// Run annealing with reheating.
@@ -73,7 +76,10 @@ mod tests {
         let schedule = ExponentialSchedule::new(30.0, 0.995, 1000);
         let rh = ReheatingAnnealer::new(3, 2.0);
         let (_best, energy) = rh.run(
-            10.0, schedule, MetropolisAccept, &mut rng,
+            10.0,
+            schedule,
+            MetropolisAccept,
+            &mut rng,
             |x: &f64| x * x,
             |x, rng| *x + rng.gen_range(-0.5..0.5),
         );
@@ -98,7 +104,10 @@ mod tests {
         let schedule = ExponentialSchedule::new(50.0, 0.99, 2000);
         let rh = ReheatingAnnealer::new(5, 1.0);
         let (_best, energy) = rh.run(
-            -5.0, schedule, MetropolisAccept, &mut rng,
+            -5.0,
+            schedule,
+            MetropolisAccept,
+            &mut rng,
             |x: &f64| (x - 2.0).powi(2),
             |x, rng| *x + rng.gen_range(-1.0..1.0),
         );

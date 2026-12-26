@@ -18,7 +18,11 @@ pub struct ScalarState {
 
 impl ScalarState {
     pub fn new(value: f64, step_size: f64, energy_fn: fn(f64) -> f64) -> Self {
-        Self { value, step_size, energy_fn }
+        Self {
+            value,
+            step_size,
+            energy_fn,
+        }
     }
 }
 
@@ -47,7 +51,12 @@ pub struct VectorState2D {
 
 impl VectorState2D {
     pub fn new(x: f64, y: f64, step_size: f64, energy_fn: fn(f64, f64) -> f64) -> Self {
-        Self { x, y, step_size, energy_fn }
+        Self {
+            x,
+            y,
+            step_size,
+            energy_fn,
+        }
     }
 }
 

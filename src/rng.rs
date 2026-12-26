@@ -8,13 +8,18 @@ pub struct SimpleRng {
 
 impl SimpleRng {
     pub fn new(seed: u64) -> Self {
-        Self { state: if seed == 0 { 1 } else { seed } }
+        Self {
+            state: if seed == 0 { 1 } else { seed },
+        }
     }
 
     /// Generate the next pseudo-random u64.
     pub fn next_u64(&mut self) -> u64 {
         // Numerical Recipes LCG constants
-        self.state = self.state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        self.state = self
+            .state
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
         self.state
     }
 

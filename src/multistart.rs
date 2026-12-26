@@ -1,7 +1,7 @@
 //! Multi-start simulated annealing variant.
 
-use crate::schedule::TemperatureSchedule;
 use crate::accept::AcceptanceCriterion;
+use crate::schedule::TemperatureSchedule;
 use crate::Annealer;
 use crate::SimpleRng;
 
@@ -30,7 +30,11 @@ impl MultiStartAnnealer {
         Sch: TemperatureSchedule,
         Acc: AcceptanceCriterion + Clone,
     {
-        assert_eq!(initial_states.len(), self.num_starts, "state count mismatch");
+        assert_eq!(
+            initial_states.len(),
+            self.num_starts,
+            "state count mismatch"
+        );
 
         let mut best_state = initial_states[0];
         let mut best_energy = f64::MAX;

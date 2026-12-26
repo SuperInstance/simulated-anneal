@@ -15,19 +15,19 @@
 //!     .run();
 //! ```
 
-pub mod schedule;
 pub mod accept;
-pub mod state;
 pub mod multistart;
 pub mod reheat;
 mod rng;
+pub mod schedule;
+pub mod state;
 
-pub use schedule::{LinearSchedule, ExponentialSchedule, AdaptiveSchedule, TemperatureSchedule};
-pub use accept::{MetropolisAccept, AcceptanceCriterion, ThresholdAccept};
-pub use state::AnnealingState;
+pub use accept::{AcceptanceCriterion, MetropolisAccept, ThresholdAccept};
 pub use multistart::MultiStartAnnealer;
 pub use reheat::ReheatingAnnealer;
 pub use rng::SimpleRng;
+pub use schedule::{AdaptiveSchedule, ExponentialSchedule, LinearSchedule, TemperatureSchedule};
+pub use state::AnnealingState;
 
 /// Core annealer that drives the simulated annealing process.
 #[allow(clippy::type_complexity)]
@@ -83,7 +83,10 @@ impl<S, Sch, Acc> Annealer<S, Sch, Acc> {
             let candidate = neighbor_fn(&self.state, &mut self.rng);
             let candidate_energy = energy_fn(&candidate);
 
-            if self.accept.accept(current_energy, candidate_energy, temp, &mut self.rng) {
+            if self
+                .accept
+                .accept(current_energy, candidate_energy, temp, &mut self.rng)
+            {
                 self.state = candidate;
                 current_energy = candidate_energy;
 
@@ -145,6 +148,10 @@ mod tests {
             .with_energy(|x| (x - 3.0).powi(2))
             .with_neighbor(|x, rng| *x + rng.gen_range(-1.0..1.0))
             .run();
-        assert!(energy < 5.0, "should find near optimum, got energy={}", energy);
+        assert!(
+            energy < 5.0,
+            "should find near optimum, got energy={}",
+            energy
+        );
     }
 }

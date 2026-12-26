@@ -17,7 +17,11 @@ pub struct LinearSchedule {
 impl LinearSchedule {
     pub fn new(t_start: f64, t_end: f64, steps: usize) -> Self {
         assert!(steps > 0, "steps must be positive");
-        Self { t_start, t_end, steps }
+        Self {
+            t_start,
+            t_end,
+            steps,
+        }
     }
 }
 
@@ -47,7 +51,11 @@ impl ExponentialSchedule {
     pub fn new(t_start: f64, alpha: f64, steps: usize) -> Self {
         assert!(alpha > 0.0 && alpha < 1.0, "alpha must be in (0, 1)");
         assert!(steps > 0, "steps must be positive");
-        Self { t_start, alpha, steps }
+        Self {
+            t_start,
+            alpha,
+            steps,
+        }
     }
 }
 

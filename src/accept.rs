@@ -5,7 +5,13 @@ use crate::rng::SimpleRng;
 /// Trait for acceptance criteria.
 pub trait AcceptanceCriterion {
     /// Decide whether to accept a transition.
-    fn accept(&self, current_energy: f64, candidate_energy: f64, temp: f64, rng: &mut SimpleRng) -> bool;
+    fn accept(
+        &self,
+        current_energy: f64,
+        candidate_energy: f64,
+        temp: f64,
+        rng: &mut SimpleRng,
+    ) -> bool;
 }
 
 /// Standard Metropolis-Hastings acceptance criterion.
@@ -13,7 +19,13 @@ pub trait AcceptanceCriterion {
 pub struct MetropolisAccept;
 
 impl AcceptanceCriterion for MetropolisAccept {
-    fn accept(&self, current_energy: f64, candidate_energy: f64, temp: f64, rng: &mut SimpleRng) -> bool {
+    fn accept(
+        &self,
+        current_energy: f64,
+        candidate_energy: f64,
+        temp: f64,
+        rng: &mut SimpleRng,
+    ) -> bool {
         if candidate_energy <= current_energy {
             return true;
         }
@@ -33,7 +45,13 @@ pub struct ThresholdAccept {
 }
 
 impl AcceptanceCriterion for ThresholdAccept {
-    fn accept(&self, current_energy: f64, candidate_energy: f64, _temp: f64, _rng: &mut SimpleRng) -> bool {
+    fn accept(
+        &self,
+        current_energy: f64,
+        candidate_energy: f64,
+        _temp: f64,
+        _rng: &mut SimpleRng,
+    ) -> bool {
         let delta = candidate_energy - current_energy;
         delta <= self.threshold
     }
