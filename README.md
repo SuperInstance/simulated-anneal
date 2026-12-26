@@ -15,16 +15,20 @@ A comprehensive simulated annealing optimization framework in Rust with zero ext
 ```rust
 use simulated_anneal::{Annealer, LinearSchedule, MetropolisAccept, SimpleRng};
 
-let schedule = LinearSchedule::new(100.0, 0.01, 5000);
+let schedule = LinearSchedule::new(100.0, 0.01, 5000).unwrap();
 let mut rng = SimpleRng::new(42);
 
 let (best, energy) = Annealer::new(10.0_f64, schedule, MetropolisAccept, &mut rng)
     .with_energy(|x| x * x)  // minimize x^2
     .with_neighbor(|x, rng| *x + rng.gen_range(-0.5..0.5))
-    .run();
+    .run()
+    .unwrap();
 
 println!("Best: {}, Energy: {}", best, energy);
 ```
+
+`run` returns the best state visited and its energy. A NaN energy and bad
+parameters are errors. The random generator is for search moves, not secrets.
 
 ## Modules
 
