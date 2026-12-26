@@ -1,6 +1,8 @@
-//! Simple deterministic PRNG (LCG) to avoid external dependencies.
+//! Simple deterministic PRNG (SplitMix64) to avoid external dependencies.
+//!
+//! For search moves only. It is not for secrets.
 
-/// A simple Linear Congruential Generator for reproducible randomness.
+/// A SplitMix64 generator for reproducible randomness.
 #[derive(Clone)]
 pub struct SimpleRng {
     state: u64,
@@ -8,14 +10,16 @@ pub struct SimpleRng {
 
 impl SimpleRng {
     pub fn new(seed: u64) -> Self {
-        Self { state: if seed == 0 { 1 } else { seed } }
+        Self { state: seed }
     }
 
     /// Generate the next pseudo-random u64.
     pub fn next_u64(&mut self) -> u64 {
-        // Numerical Recipes LCG constants
-        self.state = self.state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
-        self.state
+        self.state = self.state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = self.state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        z ^ (z >> 31)
     }
 
     /// Generate a random f64 in [0, 1).
@@ -52,7 +56,7 @@ mod tests {
         let mut rng = SimpleRng::new(42);
         for _ in 0..100 {
             let v = rng.gen_range(-1.0..1.0);
-            assert!(v >= -1.0 && v < 1.0);
+            assert!((-1.0..1.0).contains(&v));
         }
     }
 
