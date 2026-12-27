@@ -10,7 +10,7 @@ Or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-simulated-anneal = "0.2.0"
+simulated-anneal = "0.2.1"
 ```
 
 Docs: https://docs.rs/simulated-anneal · crates.io: https://crates.io/crates/simulated-anneal
@@ -52,6 +52,11 @@ parameters are errors. The random generator is for search moves, not secrets.
 - `state` — State space representations (scalar, 2D vector)
 - `multistart` — Multi-start annealing variant
 - `reheat` — Reheating strategies
+
+## Related crates
+
+- [ergodic-transport](https://crates.io/crates/ergodic-transport) — Ergodic theory for Markov chains: stationary distributions, mixing time, Birkhoff bounds, Wasserstein drift and consumption control
+- [convex-rs](https://crates.io/crates/convex-rs) — Convex optimization in Rust — linear programming, quadratic programming, interior point methods, proximal operators
 
 ## License
 

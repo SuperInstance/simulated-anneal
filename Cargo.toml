@@ -1,6 +1,6 @@
 [package]
 name = "simulated-anneal"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 description = "Simulated annealing optimization framework with multiple temperature schedules and strategies"
 homepage = "https://crates.io/crates/simulated-anneal"
