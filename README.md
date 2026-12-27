@@ -1,5 +1,20 @@
 # simulated-anneal
 
+## Install
+
+```sh
+cargo add simulated-anneal
+```
+
+Or in `Cargo.toml`:
+
+```toml
+[dependencies]
+simulated-anneal = "0.2.0"
+```
+
+Docs: https://docs.rs/simulated-anneal · crates.io: https://crates.io/crates/simulated-anneal
+
 A comprehensive simulated annealing optimization framework in Rust with zero external dependencies.
 
 ## Features
